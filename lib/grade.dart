@@ -11,9 +11,23 @@
 // 2. Then one `if (score >= …) return '…';` per band, from A down to D.
 // 3. Last line: return 'F';
 // Then delete the `skip:` of the gradeFor group in test/grade_test.dart.
+
 String gradeFor(double score) {
-  return '?'; // placeholder
+  if (score < 0 || score > 100) {
+    throw RangeError.range(score, 0, 100, 'score');
+  }
+
+  if (score >= 80) return 'A';
+  if (score >= 75) return 'B+';
+  if (score >= 70) return 'B';
+  if (score >= 65) return 'C+';
+  if (score >= 60) return 'C';
+  if (score >= 55) return 'D+';
+  if (score >= 50) return 'D';
+
+  return 'F';
 }
+
 
 /// One student's result. The fields and the constructor are given.
 class Student {
